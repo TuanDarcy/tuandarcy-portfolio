@@ -27,12 +27,12 @@ function TabLoadingSkeleton() {
 }
 
 const tabs = [
-  { id: "skills", label: "Skills", icon: "💻" },
-  { id: "interests", label: "Interests", icon: "⭐" },
-  { id: "places", label: "Places", icon: "🌍" },
-  { id: "music", label: "Music", icon: "🎵" },
-  { id: "books", label: "Books", icon: "📚" },
-  { id: "social", label: "Social", icon: "🔗" },
+  { id: "skills", label: "Kỹ năng" },
+  { id: "interests", label: "Sở thích" },
+  { id: "places", label: "Ảnh" },
+  { id: "music", label: "Nhạc" },
+  { id: "books", label: "Sách" },
+  { id: "social", label: "Kết nối" },
 ];
 
 const tabVariants = {
@@ -50,7 +50,7 @@ const tabVariants = {
 };
 
 export function PortfolioTabs() {
-  const [activeTab, setActiveTab] = useState<string>("skills");
+  const [activeTab, setActiveTab] = useState<string>("places");
 
   // Listen for scroll-to-section events and switch tabs if needed
   useEffect(() => {
@@ -98,27 +98,9 @@ export function PortfolioTabs() {
   return (
     <Section id="skills" className="py-20">
       <Container>
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-12 text-center"
-        >
-          <div className="mb-4 inline-block rounded-full bg-indigo-500/10 px-4 py-2 text-sm font-medium text-indigo-400">
-            Digital Profile
-          </div>
-          <h2 className="mb-4 text-4xl font-bold">
-            <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
-              Tuan Darcy&apos;s Portfolio
-            </span>
-          </h2>
-          <p className="mx-auto max-w-2xl text-gray-400">
-            Explore my skills, interests, and more...
-          </p>
-        </motion.div>
-
+        <h1 className="mb-10 text-center text-4xl font-bold tracking-tight sm:text-6xl">
+          Góc cá nhân<span className="text-orange-500">.</span>
+        </h1>
         {/* Tab Navigation */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -130,25 +112,18 @@ export function PortfolioTabs() {
           {tabs.map((tab) => (
             <motion.button
               key={tab.id}
+              aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "relative flex items-center gap-2 rounded-lg px-4 py-2 font-medium transition-all duration-300",
+                "relative flex items-center gap-2 rounded-full px-4 py-2 font-medium transition-all duration-300",
                 activeTab === tab.id
-                  ? "bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-lg shadow-indigo-500/50"
+                  ? "bg-white text-black"
                   : "bg-gray-800 text-gray-300 hover:bg-gray-700"
               )}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.95 }}
             >
-              <span className="text-lg">{tab.icon}</span>
               <span>{tab.label}</span>
-              {activeTab === tab.id && (
-                <motion.div
-                  layoutId="activeTab"
-                  className="absolute inset-0 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-500 -z-10"
-                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                />
-              )}
             </motion.button>
           ))}
         </motion.div>

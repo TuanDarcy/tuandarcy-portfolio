@@ -1,37 +1,35 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { site, title, description } from "@/lib/profile";
+import "@fontsource-variable/manrope";
 import "./globals.css";
-import { FloatingMusicPlayer } from "@/components/sections/FloatingMusicPlayer";
-import { VisitCounter } from "@/components/VisitCounter";
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-};
+import "./portfolio.css";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description:
-    "A high-end personal portfolio showcasing projects, achievements, and creative work.",
-  keywords: ["portfolio", "developer", "designer", "creative"],
-  authors: [{ name: "TuanDarcy" }],
+  metadataBase: site ? new URL(site) : undefined,
+  title,
+  description,
+  authors: [{ name: "Tuấn Darcy", url: site }],
   openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://yourportfolio.com",
-    siteName: "Portfolio",
+    type: "profile",
+    locale: "vi_VN",
+    title,
+    description,
+    siteName: "Tuấn Darcy",
+    ...(site ? { url: site, images: ["/darcy.png"] } : {}),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    ...(site ? { images: ["/darcy.png"] } : {}),
   },
 };
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>{/* Preload fonts if needed */}</head>
+    <html lang="vi">
       <body>
         {children}
-        <FloatingMusicPlayer />
-        <VisitCounter />
         <Analytics />
       </body>
     </html>
